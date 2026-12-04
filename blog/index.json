@@ -3456,6 +3456,24 @@
       "trashedAt": null,
       "path": "blog/entries/19a5897d-5b1a-4589-9cad-ac7cab99a254.json",
       "sha": "64dc59752cd4178f2a58678406a64f67fc07144d"
+    },
+    {
+      "id": "be5bc114-44ec-4ce5-ae88-b25869db6741",
+      "kind": "notes",
+      "slug": "개보법-시행령",
+      "title": "개보법 시행령",
+      "description": "",
+      "category": "",
+      "series": "",
+      "tags": [],
+      "date": "2026-12-04",
+      "updatedAt": "2026-12-04T07:40:51.420Z",
+      "publishedAt": "2026-12-04T07:40:51.420Z",
+      "status": "published",
+      "sourceDigest": "22b3586784c7591decf420323cedf433a700cfbb3154a90ae691581a08c865c6",
+      "trashedAt": null,
+      "path": "blog/entries/be5bc114-44ec-4ce5-ae88-b25869db6741.json",
+      "sha": "35231767e9e95433455fed9b42138f0485e6371b"
     }
   ],
   "taxonomy": {
