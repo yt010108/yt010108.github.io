@@ -3474,6 +3474,24 @@
       "trashedAt": null,
       "path": "blog/entries/be5bc114-44ec-4ce5-ae88-b25869db6741.json",
       "sha": "35231767e9e95433455fed9b42138f0485e6371b"
+    },
+    {
+      "id": "df233ec8-9ead-4acb-952f-dd56b53e4a7b",
+      "kind": "notes",
+      "slug": "개인정보의-안전성-확보조치-기준",
+      "title": "개인정보의 안전성 확보조치 기준",
+      "description": "",
+      "category": "",
+      "series": "",
+      "tags": [],
+      "date": "2026-12-04",
+      "updatedAt": "2026-12-04T08:28:10.727Z",
+      "publishedAt": "2026-12-04T08:28:10.727Z",
+      "status": "published",
+      "sourceDigest": "53f17f7b856e394ad6e9a0587242afd59c55d73fbe7d8816bbfc8545a8d084b7",
+      "trashedAt": null,
+      "path": "blog/entries/df233ec8-9ead-4acb-952f-dd56b53e4a7b.json",
+      "sha": "87f7b71ef607696a1364a2dd70c9ac7455970054"
     }
   ],
   "taxonomy": {
