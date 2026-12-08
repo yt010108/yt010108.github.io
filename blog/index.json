@@ -2111,13 +2111,13 @@
       "category": "",
       "tags": [],
       "date": "2026-10-26",
-      "updatedAt": "2026-10-26T07:53:32.221Z",
+      "updatedAt": "2026-12-08T05:02:11.196Z",
       "publishedAt": "2026-10-26T07:53:32.221Z",
-      "status": "published",
+      "status": "trash",
       "sourceDigest": "ffa708ad23e5e290435c91e7ef06295d683791754fad65991987d3c384f7a617",
-      "trashedAt": null,
+      "trashedAt": "2026-12-08T05:02:11.196Z",
       "path": "blog/entries/6a1f9768-fdba-4032-abbd-1d337a5e419e.json",
-      "sha": "6a70cff1e04b1b9a8b04172ae2e2967ceea6e949"
+      "sha": "23c3db1514e3cc80a29a4ae5a9178ed72ed70030"
     },
     {
       "id": "8291992b-4916-4885-946f-28fe0fa2c5d3",
