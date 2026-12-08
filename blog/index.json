@@ -3485,13 +3485,13 @@
       "series": "",
       "tags": [],
       "date": "2026-12-04",
-      "updatedAt": "2026-12-04T08:28:10.727Z",
+      "updatedAt": "2026-12-08T05:00:13.082Z",
       "publishedAt": "2026-12-04T08:28:10.727Z",
-      "status": "published",
+      "status": "trash",
       "sourceDigest": "53f17f7b856e394ad6e9a0587242afd59c55d73fbe7d8816bbfc8545a8d084b7",
-      "trashedAt": null,
+      "trashedAt": "2026-12-08T05:00:13.082Z",
       "path": "blog/entries/df233ec8-9ead-4acb-952f-dd56b53e4a7b.json",
-      "sha": "87f7b71ef607696a1364a2dd70c9ac7455970054"
+      "sha": "93b29b2ebaf458d12f6c71c84fbb8587880dc98e"
     },
     {
       "id": "9b783af0-173a-4580-9be7-36a4aa532557",
