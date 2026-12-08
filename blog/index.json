@@ -3431,13 +3431,13 @@
       "series": "",
       "tags": [],
       "date": "2026-11-22",
-      "updatedAt": "2026-11-22T07:04:11.042Z",
+      "updatedAt": "2026-12-08T05:01:01.058Z",
       "publishedAt": "2026-11-22T07:04:11.042Z",
-      "status": "published",
+      "status": "trash",
       "sourceDigest": "6f05d18890713e7c05dfd19f7a791be6ad7131707113d6643071de08ef2fba42",
-      "trashedAt": null,
+      "trashedAt": "2026-12-08T05:01:01.058Z",
       "path": "blog/entries/a9367b57-cca5-4ffb-8628-73de65409d67.json",
-      "sha": "32ddba59cbd2f00602d25e79b41f0418eefc0536"
+      "sha": "927c6c036b1d87757f599a714a4fb50db4790666"
     },
     {
       "id": "19a5897d-5b1a-4589-9cad-ac7cab99a254",
