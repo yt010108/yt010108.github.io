@@ -3510,6 +3510,24 @@
       "trashedAt": "2026-12-08T05:00:39.119Z",
       "path": "blog/entries/9b783af0-173a-4580-9be7-36a4aa532557.json",
       "sha": "92f6e92adefe72948ad3d2f82634ace12a21b5e0"
+    },
+    {
+      "id": "1aa5cb25-b0c1-4a13-918f-22c3be956765",
+      "kind": "notes",
+      "slug": "cppg-관련",
+      "title": "CPPG 관련",
+      "description": "",
+      "category": "",
+      "series": "",
+      "tags": [],
+      "date": "2026-12-08",
+      "updatedAt": "2026-12-08T06:29:47.798Z",
+      "publishedAt": "2026-12-08T06:29:47.798Z",
+      "status": "published",
+      "sourceDigest": "019126b85edf0a5c30f869ce1210fb758638173ef86a725457be269813f238d3",
+      "trashedAt": null,
+      "path": "blog/entries/1aa5cb25-b0c1-4a13-918f-22c3be956765.json",
+      "sha": "e6120e240fcf4cfc098dfa9f10769910f60e149d"
     }
   ],
   "taxonomy": {

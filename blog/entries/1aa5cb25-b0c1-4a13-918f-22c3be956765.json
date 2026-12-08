@@ -1,0 +1,33 @@
+{
+  "format": "yt010108-published-post",
+  "version": 1,
+  "id": "1aa5cb25-b0c1-4a13-918f-22c3be956765",
+  "title": "CPPG 관련",
+  "kind": "notes",
+  "slug": "cppg-관련",
+  "description": "",
+  "category": "",
+  "date": "2026-12-08",
+  "tags": [],
+  "series": "",
+  "status": "published",
+  "trashedAt": null,
+  "publishedAt": "2026-12-08T06:29:47.798Z",
+  "updatedAt": "2026-12-08T06:29:47.798Z",
+  "sourceDigest": "019126b85edf0a5c30f869ce1210fb758638173ef86a725457be269813f238d3",
+  "assets": [],
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "CPPG 관련해서 책 보다 관련 법령을 파악하는 게 더 좋을듯 책은 법을 아냐 느낌이고 문제는 법을 활용하는 문제가 나옴"
+          }
+        ]
+      }
+    ]
+  }
+}
