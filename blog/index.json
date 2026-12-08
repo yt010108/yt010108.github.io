@@ -2837,13 +2837,13 @@
       "series": "",
       "tags": [],
       "date": "2026-11-19",
-      "updatedAt": "2026-11-19T02:00:26.159Z",
+      "updatedAt": "2026-12-08T08:25:06.903Z",
       "publishedAt": "2026-11-19T00:19:44.372Z",
-      "status": "published",
+      "status": "trash",
       "sourceDigest": "4df71cc1230d32200d62c918a4c29c6000d21ca7d56770f52c7230cfdb3de305",
-      "trashedAt": null,
+      "trashedAt": "2026-12-08T08:25:06.903Z",
       "path": "blog/entries/5fb8cc0b-5bc2-4111-ae59-dd5d36e75bb2.json",
-      "sha": "41ba932cccb69c91262d4e42c0640eff310726ae"
+      "sha": "13b47694bec88fce59305e2e61bb058e1281ec41"
     },
     {
       "id": "da42eb3b-afb9-4671-adf5-f1e26aea87bb",
