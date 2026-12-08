@@ -2196,13 +2196,13 @@
       "category": "",
       "tags": [],
       "date": "2026-10-30",
-      "updatedAt": "2026-10-30T05:13:16.901Z",
+      "updatedAt": "2026-12-08T05:01:44.423Z",
       "publishedAt": "2026-10-30T05:13:16.901Z",
-      "status": "published",
+      "status": "trash",
       "sourceDigest": "897b25805e2ebcae688bf701589412392c74b4effade128cd0a29ef54b46ea2c",
-      "trashedAt": null,
+      "trashedAt": "2026-12-08T05:01:44.423Z",
       "path": "blog/entries/f37b1752-8941-4794-be72-bc3673647b2f.json",
-      "sha": "eebb90cecc8df1eb5546e53922af2f8f86500e60"
+      "sha": "bc7a77a6d1b09042b3136d9fad74eeccea7f31c8"
     },
     {
       "id": "09f61d72-7409-4568-b6e0-a846051fa3c1",
