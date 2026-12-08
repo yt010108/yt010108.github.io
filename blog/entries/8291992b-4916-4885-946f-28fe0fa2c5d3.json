@@ -9,10 +9,10 @@
   "category": "",
   "date": "2026-10-26",
   "tags": [],
-  "status": "published",
-  "trashedAt": null,
+  "status": "trash",
+  "trashedAt": "2026-12-08T05:02:44.982Z",
   "publishedAt": "2026-10-26T09:41:01.961Z",
-  "updatedAt": "2026-10-26T09:41:01.961Z",
+  "updatedAt": "2026-12-08T05:02:44.982Z",
   "sourceDigest": "133673da541ad032b6cc3e144f207eb3de5f16d8a5144658f9221502bc8dbd39",
   "assets": [],
   "doc": {
