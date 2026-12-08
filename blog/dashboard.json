@@ -4,11 +4,6 @@
   "memo": "자세 바르게 하기\n키보드 살살 치기\n한숨 쉬지말기\n깔끔하게 작업하기 \n3초만 더 생각하기",
   "tasks": [
     {
-      "id": "51483210-5a7d-47af-8f28-b3de7182d851",
-      "text": "php2shell 공부하기",
-      "done": false
-    },
-    {
       "id": "0e88d090-9e31-457a-ad95-2b2a010dc807",
       "text": "blog 변경하기",
       "done": false
@@ -97,5 +92,5 @@
       "url": "https://github.com/yt010108/artex-ko"
     }
   ],
-  "updatedAt": "2026-12-08T05:27:34.828Z"
+  "updatedAt": "2026-12-08T05:27:37.119Z"
 }
