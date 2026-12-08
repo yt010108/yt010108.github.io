@@ -24,11 +24,6 @@
       "done": false
     },
     {
-      "id": "fc6847a3-fcd2-412a-867e-791dfb91fd4e",
-      "text": "Java2shell 공부하기",
-      "done": false
-    },
-    {
       "id": "02b2d8cd-26b6-4abf-92cc-01e0751e5f6c",
       "text": "nginX?",
       "done": false
@@ -112,5 +107,5 @@
       "url": "https://github.com/yt010108/artex-ko"
     }
   ],
-  "updatedAt": "2026-12-05T11:19:38.628Z"
+  "updatedAt": "2026-12-08T00:17:10.575Z"
 }
