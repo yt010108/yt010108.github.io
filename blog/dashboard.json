@@ -16,7 +16,7 @@
     {
       "id": "02ed873a-9b34-48b3-abba-24f765bfcea7",
       "text": "terraform, Ansible",
-      "done": false
+      "done": true
     }
   ],
   "shortcuts": [
@@ -92,5 +92,5 @@
       "url": "https://github.com/yt010108/artex-ko"
     }
   ],
-  "updatedAt": "2026-12-11T07:53:07.138Z"
+  "updatedAt": "2026-12-12T00:52:54.600Z"
 }
