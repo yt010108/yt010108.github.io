@@ -3528,6 +3528,24 @@
       "trashedAt": null,
       "path": "blog/entries/1aa5cb25-b0c1-4a13-918f-22c3be956765.json",
       "sha": "e6120e240fcf4cfc098dfa9f10769910f60e149d"
+    },
+    {
+      "id": "46eb0fca-38d9-4c04-8535-92a1ead8417e",
+      "kind": "notes",
+      "slug": "테라폼 엔서블",
+      "title": "테라폼 엔서블",
+      "description": "",
+      "category": "",
+      "series": "",
+      "tags": [],
+      "date": "2026-12-13",
+      "updatedAt": "2026-12-13T05:17:04.376Z",
+      "publishedAt": "2026-12-13T05:17:04.376Z",
+      "status": "published",
+      "sourceDigest": "0fa76c1af3422cc8bbb35809e23561a66c95f10e8a934c040136c58f467e8279",
+      "trashedAt": null,
+      "path": "blog/entries/46eb0fca-38d9-4c04-8535-92a1ead8417e.json",
+      "sha": "e511944f6c817922f8c3f5ec1ebb7b77104c471f"
     }
   ],
   "taxonomy": {

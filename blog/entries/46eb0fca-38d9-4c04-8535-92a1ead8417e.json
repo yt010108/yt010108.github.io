@@ -1,0 +1,33 @@
+{
+  "format": "yt010108-published-post",
+  "version": 1,
+  "id": "46eb0fca-38d9-4c04-8535-92a1ead8417e",
+  "title": "테라폼 엔서블",
+  "kind": "notes",
+  "slug": "테라폼 엔서블",
+  "description": "",
+  "category": "",
+  "date": "2026-12-13",
+  "tags": [],
+  "series": "",
+  "status": "published",
+  "trashedAt": null,
+  "publishedAt": "2026-12-13T05:17:04.376Z",
+  "updatedAt": "2026-12-13T05:17:04.376Z",
+  "sourceDigest": "0fa76c1af3422cc8bbb35809e23561a66c95f10e8a934c040136c58f467e8279",
+  "assets": [],
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "terra form, ansible"
+          }
+        ]
+      }
+    ]
+  }
+}
