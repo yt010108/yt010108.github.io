@@ -12,11 +12,6 @@
       "id": "c817a77b-1412-46c8-9f57-8517f5e3731d",
       "text": "법 공부하기",
       "done": true
-    },
-    {
-      "id": "02ed873a-9b34-48b3-abba-24f765bfcea7",
-      "text": "terraform, Ansible",
-      "done": true
     }
   ],
   "shortcuts": [
@@ -92,5 +87,5 @@
       "url": "https://github.com/yt010108/artex-ko"
     }
   ],
-  "updatedAt": "2026-12-12T00:52:54.600Z"
+  "updatedAt": "2026-12-16T16:27:47.147Z"
 }
