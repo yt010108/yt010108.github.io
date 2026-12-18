@@ -1,0 +1,2174 @@
+{
+  "format": "yt010108-published-post",
+  "version": 1,
+  "id": "58366778-d6cc-45d7-84bf-411d57ee1af9",
+  "kind": "posts",
+  "title": "Open WebUI 협업 기능에서 발견한 접근 제어 취약점 4건 분석",
+  "slug": "open-webui-authorization-bypass",
+  "description": "Open WebUI에 제보한 접근 제어 취약점 4건을 분석합니다. 권한 회수 후에도 노트 공동 편집, 캘린더 도구, 채널 자동화와 실시간 수신이 가능했던 원인을 0.12.0 패치와 함께 살펴봅니다.",
+  "category": "Security / Research",
+  "date": "2026-12-18",
+  "tags": [],
+  "status": "published",
+  "trashedAt": null,
+  "publishedAt": "2026-12-18T06:19:17.488Z",
+  "updatedAt": "2026-12-18T06:19:17.488Z",
+  "assets": [],
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "1. Open WebUI 소개"
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Open-Webui는 개인/조직이 다양한 대규모 언어 모델(LLM)을 손쉽게 사용, 관리할 수 있도록 돕는 오픈 소스 웹 인터페이스입니다."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "— "
+              },
+              {
+                "type": "text",
+                "text": "위키독스, 「Open-WebUI는 무엇인가요」",
+                "marks": [
+                  {
+                    "type": "link",
+                    "attrs": {
+                      "href": "https://wikidocs.net/303611"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Open WebUI",
+            "marks": [
+              {
+                "type": "link",
+                "attrs": {
+                  "href": "https://docs.openwebui.com/"
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "를 자체 서버에 설치하면 Ollama로 구동하는 로컬 모델과 외부 API로 연결한 모델을 한 화면에서 사용할 수 있습니다. 여러 사용자가 하나의 서버를 공유하는 환경에서는 관리자가 사용자와 그룹별로 사용할 수 있는 기능을 설정합니다."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "이번 글에서는 제가 Open WebUI 프로젝트에 제보한 접근 제어 취약점 4건을 정리했습니다. 노트 공동 편집, 채팅에 내장된 캘린더 도구, 채널 메시지 자동 전송과 실시간 수신에서 발생한 문제입니다."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "2. 취약점이 발생한 기능 소개"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Open WebUI에서는 관리자가 기능 사용 권한을 설정하고, 문서나 캘린더의 소유자가 개별 항목의 공유 범위를 정할 수 있습니다. 예를 들어 사용자에게 회의록 한 건의 편집 권한이 남아 있어도, 관리자가 노트 기능을 차단했다면 해당 사용자는 회의록을 편집할 수 없어야 합니다."
+          }
+        ]
+      },
+      {
+        "type": "table",
+        "content": [
+          {
+            "type": "tableRow",
+            "content": [
+              {
+                "type": "tableHeader",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "기능"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableHeader",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "동작 방식"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "tableRow",
+            "content": [
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "노트 공동 편집"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "여러 사용자가 공유 노트를 열고 실시간으로 변경 사항을 동기화합니다."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "tableRow",
+            "content": [
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "캘린더 도구"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "채팅에서 사용자가 일정 변경을 요청하면 내장 도구가 해당 사용자의 권한으로 일정을 처리합니다."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "tableRow",
+            "content": [
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "채널 자동화"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "미리 저장한 작업을 예약 시각에 실행하거나 직접 실행해 채널이나 다이렉트 메시지(DM)로 글을 보냅니다."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "tableRow",
+            "content": [
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "채널 실시간 수신"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "접속한 사용자가 속한 채널을 Socket.IO로 구독하고 새 메시지를 전달받습니다."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "3. 취약점 발견 배경"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "네 건의 공통점은 권한을 회수한 뒤에 드러났습니다. Open WebUI 유지보수팀이 0.11.4에서 재현한 결과를 보면, 같은 계정으로 같은 데이터를 처리해도 일반 API와 협업 기능의 동작이 달랐습니다."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "노트와 채널 기능을 차단하자 일반 API는 "
+          },
+          {
+            "type": "text",
+            "text": "401",
+            "marks": [
+              {
+                "type": "code"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "을 반환했습니다. 그런데 차단 이후에 새로 연결한 세션에도 공유 노트의 본문과 채널의 새 메시지가 전달됐습니다. 사용자가 직접 작성한 메시지는 전송이 거부됐지만, 차단 전에 저장한 자동화는 같은 사용자 명의로 메시지를 게시했습니다."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "캘린더에서도 비슷한 현상이 나타났습니다. 소유자가 공유를 해제한 뒤 기존 협업자의 일정 변경 요청은 일반 API에서 "
+          },
+          {
+            "type": "text",
+            "text": "403",
+            "marks": [
+              {
+                "type": "code"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "으로 거부됐습니다. 반면 채팅 도구를 통한 변경은 소유자의 캘린더에 그대로 반영됐습니다. 이때 영향을 받은 일정은 기존 협업자가 직접 만든 일정이었습니다."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "4. 취약점 발생 원인 및 소스코드 분석"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "아래 분석은 프로젝트가 공개한 보안 권고와 0.12.0에 반영된 수정 커밋을 기준으로 합니다."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 3
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "4.1. 노트 공동 편집 시 기능 권한 검사 누락 · CVE-2026-154781"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "backend/open_webui/socket/main.py",
+            "marks": [
+              {
+                "type": "code"
+              },
+              {
+                "type": "link",
+                "attrs": {
+                  "href": "https://github.com/open-webui/open-webui/commit/6d409da9d290d93129e94becab49230d463aad84"
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " 변경 내역",
+            "marks": [
+              {
+                "type": "link",
+                "attrs": {
+                  "href": "https://github.com/open-webui/open-webui/commit/6d409da9d290d93129e94becab49230d463aad84"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "일반 노트 API는 사용자가 노트 기능을 사용할 수 있는지, 해당 노트에 읽기 또는 쓰기 권한이 있는지를 모두 확인했습니다. 공동 편집을 처리하는 "
+          },
+          {
+            "type": "text",
+            "text": "join_note()",
+            "marks": [
+              {
+                "type": "code"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "와 "
+          },
+          {
+            "type": "text",
+            "text": "ydoc_document_join()",
+            "marks": [
+              {
+                "type": "code"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "에서는 개별 노트의 공유 권한만 확인했습니다."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "패치에서 "
+          },
+          {
+            "type": "text",
+            "text": "join_note()",
+            "marks": [
+              {
+                "type": "code"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "에 추가한 조건을 보면 누락된 검사가 명확합니다."
+          }
+        ]
+      },
+      {
+        "type": "codeBlock",
+        "attrs": {
+          "language": "python"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "if user.role != 'admin' and not await has_permission(\n    user.id, 'features.notes', await Config.get('user.permissions')\n):\n    return"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "이제 일반 사용자가 공동 편집에 참여할 때 서버는 현재 권한 설정에서 "
+          },
+          {
+            "type": "text",
+            "text": "features.notes",
+            "marks": [
+              {
+                "type": "code"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "를 먼저 확인합니다. "
+          },
+          {
+            "type": "text",
+            "text": "ydoc_document_join()",
+            "marks": [
+              {
+                "type": "code"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "에도 노트 문서를 처리하는 분기에 같은 검사가 추가됐습니다."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 3
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "4.2. 일정 작성자와 캘린더 소유자 구분 오류 · CVE-2026-154700"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "backend/open_webui/tools/builtin.py",
+            "marks": [
+              {
+                "type": "code"
+              },
+              {
+                "type": "link",
+                "attrs": {
+                  "href": "https://github.com/open-webui/open-webui/commit/52533c567586c363a1baa48e8a5b3c4e20aea115"
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " 변경 내역",
+            "marks": [
+              {
+                "type": "link",
+                "attrs": {
+                  "href": "https://github.com/open-webui/open-webui/commit/52533c567586c363a1baa48e8a5b3c4e20aea115"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "update_calendar_event()",
+            "marks": [
+              {
+                "type": "code"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "와 "
+          },
+          {
+            "type": "text",
+            "text": "delete_calendar_event()",
+            "marks": [
+              {
+                "type": "code"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "에서 접근 권한 검사를 생략할 수 있는 사용자를 판단하는 기준이 잘못돼 있었습니다."
+          }
+        ]
+      },
+      {
+        "type": "table",
+        "content": [
+          {
+            "type": "tableRow",
+            "content": [
+              {
+                "type": "tableHeader",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "코드에서 비교한 값"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableHeader",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "의미"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableHeader",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "판단 결과"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "tableRow",
+            "content": [
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "수정 전 "
+                      },
+                      {
+                        "type": "text",
+                        "text": "event.user_id",
+                        "marks": [
+                          {
+                            "type": "code"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "일정을 만든 사용자"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "본인이 만든 일정이면 캘린더 쓰기 권한 검사를 생략"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "tableRow",
+            "content": [
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "수정 후 "
+                      },
+                      {
+                        "type": "text",
+                        "text": "cal.user_id",
+                        "marks": [
+                          {
+                            "type": "code"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "일정이 속한 캘린더의 소유자"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "소유자와 관리자를 제외한 사용자의 현재 쓰기 권한을 확인"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "공유를 해제해도 일정의 작성자 정보는 그대로 남습니다. 이 때문에 기존 협업자가 직접 만든 일정에 한해 문제가 발생했습니다. 패치 후 두 함수는 먼저 일정이 속한 캘린더를 조회합니다. 요청자가 캘린더 소유자나 관리자가 아니면 "
+          },
+          {
+            "type": "text",
+            "text": "AccessGrants.has_access()",
+            "marks": [
+              {
+                "type": "code"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "를 호출해 개인 및 그룹에 부여된 쓰기 권한을 확인합니다."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 3
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "4.3. 저장된 자동화 실행 시 채널 권한 재검증 누락 · CVE-2026-154696"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "backend/open_webui/utils/automations.py",
+            "marks": [
+              {
+                "type": "code"
+              },
+              {
+                "type": "link",
+                "attrs": {
+                  "href": "https://github.com/open-webui/open-webui/commit/9b45bedeaf9b7aefa91c2ce0538ba8c46410ba9e"
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " 변경 내역",
+            "marks": [
+              {
+                "type": "link",
+                "attrs": {
+                  "href": "https://github.com/open-webui/open-webui/commit/9b45bedeaf9b7aefa91c2ce0538ba8c46410ba9e"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "채널에 메시지를 보내는 자동화를 생성하거나 수정할 때는 "
+          },
+          {
+            "type": "text",
+            "text": "features.channels",
+            "marks": [
+              {
+                "type": "code"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " 권한을 확인했습니다. 하지만 저장된 작업을 실행하는 "
+          },
+          {
+            "type": "text",
+            "text": "_execute_channel_automation()",
+            "marks": [
+              {
+                "type": "code"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "에는 이 검사가 빠져 있었습니다."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "기존 코드에 있던 "
+          },
+          {
+            "type": "text",
+            "text": "Config.get('channels.enable')",
+            "marks": [
+              {
+                "type": "code"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "은 서버 전체에서 채널 기능을 켰는지 확인합니다. 서버에서 채널을 운영하더라도 관리자는 사용자별로 이용을 제한할 수 있습니다. 작업 소유자의 자동화 권한과 개별 채널의 쓰기 권한만 확인하면 이 제한을 반영할 수 없습니다."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "패치에서는 작업을 실행할 때도 소유자의 "
+          },
+          {
+            "type": "text",
+            "text": "features.channels",
+            "marks": [
+              {
+                "type": "code"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " 권한을 확인합니다. 권한이 없으면 메시지를 전송하기 전에 작업을 중단합니다."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 3
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "4.4. 실시간 채널 구독 시 변경된 권한 설정 미반영 · CVE-2026-154690"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "backend/open_webui/socket/main.py",
+            "marks": [
+              {
+                "type": "code"
+              },
+              {
+                "type": "link",
+                "attrs": {
+                  "href": "https://github.com/open-webui/open-webui/commit/028dab8f1fea8e6719af256adeea2df472c3a8ae"
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " 변경 내역",
+            "marks": [
+              {
+                "type": "link",
+                "attrs": {
+                  "href": "https://github.com/open-webui/open-webui/commit/028dab8f1fea8e6719af256adeea2df472c3a8ae"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "실시간 구독 코드에는 버전에 따라 차이가 있었습니다. 0.6.41~0.7.2에서는 채널 기능 권한을 검사하지 않았습니다. 0.8.0~0.11.4에서는 "
+          },
+          {
+            "type": "text",
+            "text": "user_join()",
+            "marks": [
+              {
+                "type": "code"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "과 "
+          },
+          {
+            "type": "text",
+            "text": "join_channel()",
+            "marks": [
+              {
+                "type": "code"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "이 권한 검사 함수인 "
+          },
+          {
+            "type": "text",
+            "text": "has_permission()",
+            "marks": [
+              {
+                "type": "code"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "을 호출했지만, 관리자가 변경한 설정을 전달하지 않아 기본값으로 판단했습니다."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "수정된 코드에서 주목할 부분은 세 번째 인자입니다. 아래는 패치의 권한 검사 호출을 줄바꿈해 표시한 것입니다."
+          }
+        ]
+      },
+      {
+        "type": "codeBlock",
+        "attrs": {
+          "language": "python"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "await has_permission(\n    user.id,\n    'features.channels',\n    await Config.get('user.permissions')\n)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "이제 새 연결을 처리할 때 관리자가 저장한 현재 설정을 읽습니다. 사용자를 채널에 추가하는 "
+          },
+          {
+            "type": "text",
+            "text": "enter_room_for_users()",
+            "marks": [
+              {
+                "type": "code"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "에서도 각 사용자의 권한을 확인합니다."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "5. 보안 영향"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "네 건 모두 로그인한 사용자가 기존에 접근하던 데이터와 관련이 있습니다. 각 취약점의 영향은 권한 회수 후에도 남아 있던 개별 공유 권한이나 일정 작성 이력에 따라 달라졌습니다."
+          }
+        ]
+      },
+      {
+        "type": "table",
+        "content": [
+          {
+            "type": "tableRow",
+            "content": [
+              {
+                "type": "tableHeader",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "기능"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableHeader",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "확인된 보안 영향"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableHeader",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "영향 범위와 조건"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "tableRow",
+            "content": [
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "노트 공동 편집"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "공유 노트 본문 열람 및 수정"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "본문 수신에는 다른 편집자의 접속이 필요했습니다. 쓰기 권한이 남아 있으면 혼자서도 수정 내용을 저장할 수 있었습니다."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "tableRow",
+            "content": [
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "캘린더 도구"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "일정 상세 정보 조회, 수정, 취소 및 영구 삭제"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "이전 협업자가 공유 기간에 직접 만든 일정에 한정됐습니다. 읽기 전용으로 권한을 낮춘 뒤에도 수정이 가능했습니다."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "tableRow",
+            "content": [
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "채널 자동화"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "사용자 명의로 비공개 채널과 DM에 메시지 게시"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "기존 작업과 자동화 사용 권한, 해당 채널의 쓰기 권한이 남은 경우에 수동 실행과 예약 실행 모두 영향을 받았습니다."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "tableRow",
+            "content": [
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "채널 실시간 수신"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "비공개 채널, 그룹 채널, DM의 새 메시지 전문 노출"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "기존 멤버십이나 읽기 권한이 남은 대화에 한정됐습니다. 이 경로로 메시지를 전송할 수는 없었습니다."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "6. 패치 내용 및 개선 방안"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Open WebUI 팀은 네 건을 모두 0.12.0에서 수정했습니다. 해당 버전에서 유지보수팀은 공동 편집을 통한 노트 수신과 수정이 차단되고, 권한을 잃은 사용자가 채팅 도구로 일정을 바꿀 수 없음을 확인했습니다. 기존 자동화는 메시지를 게시하기 전에 실패했고, 권한 회수 후 새로 연결한 세션에는 채널 메시지가 전달되지 않았습니다."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "다만 채널 구독에는 한 가지 제한이 남습니다. 권한 변경 전에 이미 연결된 세션은 다시 연결할 때까지 구독이 유지됩니다. 권한 회수 즉시 수신을 중단해야 하는 환경이라면 기존 연결의 구독도 해제하는 처리가 필요합니다."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "재발 방지를 위해서는 일반 API와 실시간 통신, 채팅 도구가 같은 권한 검사 함수를 사용하고 같은 설정을 참조하도록 관리하는 것이 좋습니다. 자동화처럼 저장과 실행 사이에 시간이 흐르는 기능은 실행 시점에 권한을 다시 확인해야 합니다. 회귀 테스트에서는 권한을 회수한 뒤 요청의 응답 코드와 함께 실제 메시지 전달 여부, 문서 및 일정의 변경 여부까지 확인할 필요가 있습니다."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "7. CVE 및 공식 참고자료"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "네 건의 약점 분류는 모두 "
+          },
+          {
+            "type": "text",
+            "text": "CWE-863 · Incorrect Authorization",
+            "marks": [
+              {
+                "type": "link",
+                "attrs": {
+                  "href": "https://cwe.mitre.org/data/definitions/863.html"
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "입니다. 영향 버전과 CVSS 3.1 점수는 Open WebUI의 보안 권고를 기준으로 정리했습니다."
+          }
+        ]
+      },
+      {
+        "type": "table",
+        "content": [
+          {
+            "type": "tableRow",
+            "content": [
+              {
+                "type": "tableHeader",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "CVE 번호"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableHeader",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "발생 기능"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableHeader",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "영향 버전"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableHeader",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "CVSS 3.1"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableHeader",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "GitHub 보안 권고"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "tableRow",
+            "content": [
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "CVE-2026-154781",
+                        "marks": [
+                          {
+                            "type": "link",
+                            "attrs": {
+                              "href": "https://cveawg.mitre.org/api/cve-id/CVE-2026-154781"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "노트 공동 편집"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "0.6.16 이상 0.12.0 미만"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "4.2 중간"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "GHSA-jw8r-x6r2-38v3",
+                        "marks": [
+                          {
+                            "type": "link",
+                            "attrs": {
+                              "href": "https://github.com/open-webui/open-webui/security/advisories/GHSA-jw8r-x6r2-38v3"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "tableRow",
+            "content": [
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "CVE-2026-154700",
+                        "marks": [
+                          {
+                            "type": "link",
+                            "attrs": {
+                              "href": "https://cveawg.mitre.org/api/cve-id/CVE-2026-154700"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "캘린더 도구"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "0.9.3 이상 0.12.0 미만"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "5.4 중간"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "GHSA-8pg6-28mw-q5h7",
+                        "marks": [
+                          {
+                            "type": "link",
+                            "attrs": {
+                              "href": "https://github.com/open-webui/open-webui/security/advisories/GHSA-8pg6-28mw-q5h7"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "tableRow",
+            "content": [
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "CVE-2026-154696",
+                        "marks": [
+                          {
+                            "type": "link",
+                            "attrs": {
+                              "href": "https://cveawg.mitre.org/api/cve-id/CVE-2026-154696"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "채널 자동화"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "0.11.1 이상 0.12.0 미만"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "3.1 낮음"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "GHSA-7hr6-7j9h-rrpc",
+                        "marks": [
+                          {
+                            "type": "link",
+                            "attrs": {
+                              "href": "https://github.com/open-webui/open-webui/security/advisories/GHSA-7hr6-7j9h-rrpc"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "tableRow",
+            "content": [
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "CVE-2026-154690",
+                        "marks": [
+                          {
+                            "type": "link",
+                            "attrs": {
+                              "href": "https://cveawg.mitre.org/api/cve-id/CVE-2026-154690"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "채널 실시간 수신"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "0.6.41 이상 0.12.0 미만"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "4.3 중간"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "attrs": {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "colwidth": null
+                },
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "GHSA-5j82-qcv2-26x8",
+                        "marks": [
+                          {
+                            "type": "link",
+                            "attrs": {
+                              "href": "https://github.com/open-webui/open-webui/security/advisories/GHSA-5j82-qcv2-26x8"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "2026년 12월 18일 확인 당시 네 건 모두 GitHub에 보안 권고가 공개됐으며, CVE 공식 조회에서는 번호가 예약된 상태("
+          },
+          {
+            "type": "text",
+            "text": "RESERVED",
+            "marks": [
+              {
+                "type": "code"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": ")였습니다. 각 권고에는 제보자로 "
+          },
+          {
+            "type": "text",
+            "text": "yt010108",
+            "marks": [
+              {
+                "type": "link",
+                "attrs": {
+                  "href": "https://github.com/yt010108"
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": ", 패치 개발자로 "
+          },
+          {
+            "type": "text",
+            "text": "Classic298",
+            "marks": [
+              {
+                "type": "link",
+                "attrs": {
+                  "href": "https://github.com/Classic298"
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "이 기재돼 있습니다."
+          }
+        ]
+      }
+    ]
+  },
+  "sourceDigest": "598343dfa03ee47932171c7949ddeeaaf6594448c5776cd651e7740461dce907"
+}

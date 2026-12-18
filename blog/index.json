@@ -3,6 +3,23 @@
   "version": 1,
   "entries": [
     {
+      "id": "58366778-d6cc-45d7-84bf-411d57ee1af9",
+      "kind": "posts",
+      "slug": "open-webui-authorization-bypass",
+      "title": "Open WebUI 협업 기능에서 발견한 접근 제어 취약점 4건 분석",
+      "description": "Open WebUI에 제보한 접근 제어 취약점 4건을 분석합니다. 권한 회수 후에도 노트 공동 편집, 캘린더 도구, 채널 자동화와 실시간 수신이 가능했던 원인을 0.12.0 패치와 함께 살펴봅니다.",
+      "category": "Security / Research",
+      "tags": [],
+      "date": "2026-12-18",
+      "updatedAt": "2026-12-18T06:19:17.488Z",
+      "publishedAt": "2026-12-18T06:19:17.488Z",
+      "status": "published",
+      "sourceDigest": "598343dfa03ee47932171c7949ddeeaaf6594448c5776cd651e7740461dce907",
+      "trashedAt": null,
+      "path": "blog/entries/58366778-d6cc-45d7-84bf-411d57ee1af9.json",
+      "sha": "ae605b94107714b73fe219fe4c527cccca575990"
+    },
+    {
       "id": "d275f9d1-f2b1-4c30-b837-bed4a0c8bf8b",
       "kind": "posts",
       "slug": "php2shell-cve-2026-109618-109619",
