@@ -12,6 +12,11 @@
       "id": "c817a77b-1412-46c8-9f57-8517f5e3731d",
       "text": "법 공부하기",
       "done": true
+    },
+    {
+      "id": "7e1d5402-fe8f-40c6-8a7f-93a507f055e5",
+      "text": "보안 뉴스 공부",
+      "done": false
     }
   ],
   "shortcuts": [
@@ -87,5 +92,5 @@
       "url": "https://github.com/yt010108/artex-ko"
     }
   ],
-  "updatedAt": "2026-12-16T16:27:47.147Z"
+  "updatedAt": "2026-12-19T00:08:58.975Z"
 }
