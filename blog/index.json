@@ -3563,6 +3563,24 @@
       "trashedAt": null,
       "path": "blog/entries/46eb0fca-38d9-4c04-8535-92a1ead8417e.json",
       "sha": "e511944f6c817922f8c3f5ec1ebb7b77104c471f"
+    },
+    {
+      "id": "f8946dd9-0948-402e-8a04-0d1336029567",
+      "kind": "posts",
+      "slug": "내부관리계획 18개 항목(안전성 확보조치 기준 4조)",
+      "title": "내부관리계획 18개 항목(안전성 확보조치 기준 4조)",
+      "description": "",
+      "category": "",
+      "series": "",
+      "tags": [],
+      "date": "2026-12-20",
+      "updatedAt": "2026-12-20T09:54:18.808Z",
+      "publishedAt": "2026-12-20T09:54:18.808Z",
+      "status": "published",
+      "sourceDigest": "e4c0ef46fb83e7c3b8d3732024959ec108307ad5207ab409e450b9a23a856dde",
+      "trashedAt": null,
+      "path": "blog/entries/f8946dd9-0948-402e-8a04-0d1336029567.json",
+      "sha": "79e5a35a4da805d65d00f6379491407d39ac9ff4"
     }
   ],
   "taxonomy": {

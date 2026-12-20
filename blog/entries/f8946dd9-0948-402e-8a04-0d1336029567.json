@@ -1,0 +1,210 @@
+{
+  "format": "yt010108-published-post",
+  "version": 1,
+  "id": "f8946dd9-0948-402e-8a04-0d1336029567",
+  "title": "내부관리계획 18개 항목(안전성 확보조치 기준 4조)",
+  "kind": "posts",
+  "slug": "내부관리계획 18개 항목(안전성 확보조치 기준 4조)",
+  "description": "",
+  "category": "",
+  "date": "2026-12-20",
+  "tags": [],
+  "series": "",
+  "status": "published",
+  "trashedAt": null,
+  "publishedAt": "2026-12-20T09:54:18.808Z",
+  "updatedAt": "2026-12-20T09:54:18.808Z",
+  "sourceDigest": "e4c0ef46fb83e7c3b8d3732024959ec108307ad5207ab409e450b9a23a856dde",
+  "assets": [],
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "개인정보의 안전성 확보조치 기준"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "제4조(내부 관리계획의 수립ㆍ시행 및 점검) ① 개인정보처리자는 개인정보의 분실ㆍ도난ㆍ유출ㆍ위조ㆍ변조 또는 훼손되지 아니하도록 내부 의사결정 절차를 통하여 다음 각 호의 사항을 포함하는 내부 관리계획을 수립ㆍ시행하여야 한다. 다만, 1만명 미만의 정보주체에 관하여 개인정보를 처리하는 소상공인ㆍ개인ㆍ단체의 경우에는 생략할 수 있다. "
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "1. 개인정보 보호 조직의 구성 및 운영에 관한 사항 "
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "2. 개인정보 보호책임자의 자격요건 및 지정에 관한 사항 "
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "3. 개인정보 보호책임자와 개인정보취급자의 역할 및 책임에 관한 사항 "
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "4. 개인정보취급자에 대한 관리ㆍ감독 및 교육에 관한 사항 "
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "5. 접근 권한의 관리에 관한 사항 "
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "6. 접근통제에 관한 사항 "
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "7. 개인정보의 암호화 조치에 관한 사항 "
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "8. 접속기록 보관 및 점검에 관한 사항 "
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "9. 악성프로그램 등 방지에 관한 사항 "
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "10. 개인정보의 유출, 도난 방지 등을 위한 취약점 점검에 관한 사항 "
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "11. 물리적 안전조치에 관한 사항 "
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "12. 출력ㆍ복사시 안전조치에 관한 사항 "
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "13. 개인정보의 파기에 관한 사항 "
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "14. 개인정보 유출사고 대응 계획 수립ㆍ시행에 관한 사항 "
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "15. 위험 분석 및 관리에 관한 사항 "
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "16. 개인정보 처리업무를 위탁하는 경우 수탁자에 대한 관리 및 감독에 관한 사항 "
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "17. 개인정보 내부 관리계획의 수립, 변경 및 승인에 관한 사항 "
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "18. 그 밖에 개인정보 보호를 위하여 필요한 사항 "
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      }
+    ]
+  }
+}
