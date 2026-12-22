@@ -2188,23 +2188,6 @@
       "sha": "0f8e1d6f2a70002057a74521f5f461d70e002bb2"
     },
     {
-      "id": "6a4e795e-fdeb-4bdc-8ebf-56e46d381a21",
-      "kind": "notes",
-      "slug": "ai로-문제-해결한-경험",
-      "title": "ai로 문제 해결한 경험",
-      "description": "",
-      "category": "",
-      "tags": [],
-      "date": "2026-10-29",
-      "updatedAt": "2026-10-29T08:09:56.829Z",
-      "publishedAt": "2026-10-29T08:09:56.829Z",
-      "status": "published",
-      "sourceDigest": "8936b20185f08078a96201443a80e30f68e272a7470a151605a1fc40375ac97a",
-      "trashedAt": null,
-      "path": "blog/entries/6a4e795e-fdeb-4bdc-8ebf-56e46d381a21.json",
-      "sha": "0bb5271521f15c0b04ba1e7d8bbcaf2fd68093c4"
-    },
-    {
       "id": "f37b1752-8941-4794-be72-bc3673647b2f",
       "kind": "notes",
       "slug": "hycli",
@@ -3581,6 +3564,24 @@
       "trashedAt": null,
       "path": "blog/entries/f8946dd9-0948-402e-8a04-0d1336029567.json",
       "sha": "79e5a35a4da805d65d00f6379491407d39ac9ff4"
+    },
+    {
+      "id": "6a4e795e-fdeb-4bdc-8ebf-56e46d381a21",
+      "kind": "notes",
+      "slug": "ai로-문제-해결한-경험",
+      "title": "ai로 문제 해결한 경험",
+      "description": "",
+      "category": "",
+      "series": "",
+      "tags": [],
+      "date": "2026-10-29",
+      "updatedAt": "2026-12-22T02:09:04.595Z",
+      "publishedAt": "2026-10-29T08:09:56.829Z",
+      "status": "published",
+      "sourceDigest": "017e9beb7cab92de513954eb4d9ed74cb13844b761eecfbea6aade174f0f83d5",
+      "trashedAt": null,
+      "path": "blog/entries/6a4e795e-fdeb-4bdc-8ebf-56e46d381a21.json",
+      "sha": "60e0bec63de18850744165c0eed4ebfc85a139e7"
     }
   ],
   "taxonomy": {

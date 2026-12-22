@@ -9,17 +9,24 @@
   "category": "",
   "date": "2026-10-29",
   "tags": [],
+  "series": "",
   "status": "published",
   "trashedAt": null,
   "publishedAt": "2026-10-29T08:09:56.829Z",
-  "updatedAt": "2026-10-29T08:09:56.829Z",
-  "sourceDigest": "8936b20185f08078a96201443a80e30f68e272a7470a151605a1fc40375ac97a",
+  "updatedAt": "2026-12-22T02:09:04.595Z",
+  "sourceDigest": "017e9beb7cab92de513954eb4d9ed74cb13844b761eecfbea6aade174f0f83d5",
   "assets": [],
   "doc": {
     "type": "doc",
     "content": [
       {
-        "type": "paragraph"
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "CVE 찾기"
+          }
+        ]
       }
     ]
   }
