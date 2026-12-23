@@ -1,0 +1,33 @@
+{
+  "format": "yt010108-published-post",
+  "version": 1,
+  "id": "bc2834cf-8ca2-45c3-b0bd-491f5d658471",
+  "title": "CPPG 후기 쓰기",
+  "kind": "notes",
+  "slug": "cppg-후기-쓰기",
+  "description": "",
+  "category": "",
+  "date": "2026-12-23",
+  "tags": [],
+  "series": "",
+  "status": "published",
+  "trashedAt": null,
+  "publishedAt": "2026-12-23T02:54:56.930Z",
+  "updatedAt": "2026-12-23T02:54:56.930Z",
+  "sourceDigest": "23b1c2b19ea44a1958a5e1f401ef213e67b34731fcf3d7633ae28ad29fe1f0c3",
+  "assets": [],
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "취득 후기"
+          }
+        ]
+      }
+    ]
+  }
+}

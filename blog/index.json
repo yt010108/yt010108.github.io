@@ -3582,6 +3582,24 @@
       "trashedAt": null,
       "path": "blog/entries/6a4e795e-fdeb-4bdc-8ebf-56e46d381a21.json",
       "sha": "60e0bec63de18850744165c0eed4ebfc85a139e7"
+    },
+    {
+      "id": "bc2834cf-8ca2-45c3-b0bd-491f5d658471",
+      "kind": "notes",
+      "slug": "cppg-후기-쓰기",
+      "title": "CPPG 후기 쓰기",
+      "description": "",
+      "category": "",
+      "series": "",
+      "tags": [],
+      "date": "2026-12-23",
+      "updatedAt": "2026-12-23T02:54:56.930Z",
+      "publishedAt": "2026-12-23T02:54:56.930Z",
+      "status": "published",
+      "sourceDigest": "23b1c2b19ea44a1958a5e1f401ef213e67b34731fcf3d7633ae28ad29fe1f0c3",
+      "trashedAt": null,
+      "path": "blog/entries/bc2834cf-8ca2-45c3-b0bd-491f5d658471.json",
+      "sha": "0ca4974f0ab3d53f08e2527e4cddb83a4c4ca788"
     }
   ],
   "taxonomy": {
