@@ -17,6 +17,11 @@
       "id": "7e1d5402-fe8f-40c6-8a7f-93a507f055e5",
       "text": "보안 뉴스 공부",
       "done": true
+    },
+    {
+      "id": "b3d0e6aa-9ef0-4464-8949-771b3ad885c7",
+      "text": "캘린더 만들기",
+      "done": false
     }
   ],
   "shortcuts": [
@@ -92,5 +97,5 @@
       "url": "https://github.com/yt010108/artex-ko"
     }
   ],
-  "updatedAt": "2026-12-24T00:37:54.490Z"
+  "updatedAt": "2026-12-24T04:44:23.896Z"
 }
