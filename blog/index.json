@@ -3618,6 +3618,24 @@
       "trashedAt": null,
       "path": "blog/entries/81e51105-4efa-4cfe-a8c7-91c5e9bfd108.json",
       "sha": "aebf02c6e51b62b7967a12fb375f138c06e0d7b8"
+    },
+    {
+      "id": "6c4f6b45-1d17-4fc2-81bf-f158148569c7",
+      "kind": "notes",
+      "slug": "ai-대수면-이론",
+      "title": "ai 대수면 이론",
+      "description": "",
+      "category": "",
+      "series": "",
+      "tags": [],
+      "date": "2026-12-24",
+      "updatedAt": "2026-12-24T04:39:23.430Z",
+      "publishedAt": "2026-12-24T04:39:23.430Z",
+      "status": "published",
+      "sourceDigest": "d2831b4149091241ea5bbcdae09a2d4fe9282f49619ff6114ffb6b8030db6b84",
+      "trashedAt": null,
+      "path": "blog/entries/6c4f6b45-1d17-4fc2-81bf-f158148569c7.json",
+      "sha": "4fed40925c6af80532e9c535a40dce99ed170207"
     }
   ],
   "taxonomy": {

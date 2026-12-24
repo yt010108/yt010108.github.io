@@ -1,0 +1,169 @@
+{
+  "format": "yt010108-published-post",
+  "version": 1,
+  "id": "6c4f6b45-1d17-4fc2-81bf-f158148569c7",
+  "title": "ai 대수면 이론",
+  "kind": "notes",
+  "slug": "ai-대수면-이론",
+  "description": "",
+  "category": "",
+  "date": "2026-12-24",
+  "tags": [],
+  "series": "",
+  "status": "published",
+  "trashedAt": null,
+  "publishedAt": "2026-12-24T04:39:23.430Z",
+  "updatedAt": "2026-12-24T04:39:23.430Z",
+  "sourceDigest": "d2831b4149091241ea5bbcdae09a2d4fe9282f49619ff6114ffb6b8030db6b84",
+  "assets": [
+    {
+      "id": "d964ea99-2bc6-4288-9973-86db69d7103a",
+      "name": "image.png",
+      "type": "image/png",
+      "path": "/assets/uploads/6c4f6b45-1d17-4fc2-81bf-f158148569c7/d964ea99-2bc6-4288-9973-86db69d7103a.png",
+      "sha": "fd747cf6b04ee1a2028da8ce4aa4f3d68eadc72d"
+    }
+  ],
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "AI 대수면 이론에 대해서 결국 AI는 증폭기 "
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "사람의 능력에 따라 결과물이 나오는 것이 달라짐 따라서 AI가 발전하는 것과 능력의 차이는 다름"
+          }
+        ]
+      },
+      {
+        "type": "image",
+        "attrs": {
+          "src": "/assets/uploads/6c4f6b45-1d17-4fc2-81bf-f158148569c7/d964ea99-2bc6-4288-9973-86db69d7103a.png",
+          "alt": "image",
+          "title": null,
+          "width": null,
+          "height": null,
+          "assetId": "d964ea99-2bc6-4288-9973-86db69d7103a"
+        }
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "불편한 경험을 해보는 것은 중요함"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "기록을 하는 것은 되게 중요함"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "감정 -> 영감->의도-> 비전"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "감정을 ai한테 쉐어하는 것은 의도를 더 잘 파악하고 더 일을 잘 하게됨"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "즉  ai가 발전해도 내가 살아남을 수 있는 방법을 고민하는 것이 중요하다. "
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "문제를 정확히 이해하고 위임할 수 있어야한다. "
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "방향과 비전, 열정이 있어야한다. "
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "에이전트의 한계 - 자신의 욕망의 한계"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "경험과 감정-> 가치"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "link",
+                "attrs": {
+                  "href": "https://www.youtube.com/watch?v=NtP33HJiivw",
+                  "target": "_blank",
+                  "rel": "noopener noreferrer",
+                  "class": null,
+                  "title": null
+                }
+              }
+            ],
+            "text": "https://www.youtube.com/watch?v=NtP33HJiivw"
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      }
+    ]
+  }
+}
