@@ -21,7 +21,7 @@
     {
       "id": "b3d0e6aa-9ef0-4464-8949-771b3ad885c7",
       "text": "캘린더 만들기",
-      "done": false
+      "done": true
     }
   ],
   "shortcuts": [
@@ -97,5 +97,5 @@
       "url": "https://github.com/yt010108/artex-ko"
     }
   ],
-  "updatedAt": "2026-12-24T04:44:28.864Z"
+  "updatedAt": "2026-12-24T04:44:30.883Z"
 }
