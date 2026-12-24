@@ -13,8 +13,8 @@
   "status": "published",
   "trashedAt": null,
   "publishedAt": "2026-12-24T04:26:22.787Z",
-  "updatedAt": "2026-12-24T04:26:22.787Z",
-  "sourceDigest": "0fa1798243cdaa7fa820ef32e4491def00c0cf162ce196507cf227057b542fd8",
+  "updatedAt": "2026-12-24T06:12:45.253Z",
+  "sourceDigest": "5bcafc6a9c59e33ba985e1769ac69713519ce4d31c03b57fc424bbbf5c0e7b09",
   "assets": [],
   "doc": {
     "type": "doc",
@@ -33,7 +33,7 @@
         "content": [
           {
             "type": "text",
-            "text": "이제 그러면 나는 내가 구성하고 싶어지긴하네"
+            "text": "이제 그러면 나는 내가 구성하고 싶어지긴 하네-> 종이?(종이로 하면 확실히 조금 더 접근성이나 더 잘쓸 거 같긴해), 전자적(AI 용이성)"
           }
         ]
       },
@@ -42,7 +42,7 @@
         "content": [
           {
             "type": "text",
-            "text": "일단 뭐 퀴즈 같은 거 있으면 좋긴할듯 "
+            "text": "일단 뭐 퀴즈 같은 거 있으면 좋긴할듯 (내용적인 구성)"
           }
         ]
       },
@@ -51,7 +51,7 @@
         "content": [
           {
             "type": "text",
-            "text": "그리고 달마다 변경하면서 피드백 정도??"
+            "text": "그리고 달마다 변경하면서 피드백 정도??(내용 구성 피드백)"
           }
         ]
       },
@@ -60,7 +60,13 @@
         "content": [
           {
             "type": "text",
-            "text": "그러면 이제 큰달력, 달별로 계획 정도? "
+            "text": "그러면 이제 큰달력, 달별로 계획 정도? (내용 구성 필수적인거??)"
+          },
+          {
+            "type": "hardBreak"
+          },
+          {
+            "type": "hardBreak"
           }
         ]
       }

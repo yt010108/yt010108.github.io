@@ -3602,24 +3602,6 @@
       "sha": "2c820248089a80905ba05ec3004205febf553818"
     },
     {
-      "id": "81e51105-4efa-4cfe-a8c7-91c5e9bfd108",
-      "kind": "notes",
-      "slug": "다이어리",
-      "title": "다이어리",
-      "description": "",
-      "category": "",
-      "series": "",
-      "tags": [],
-      "date": "2026-12-24",
-      "updatedAt": "2026-12-24T04:26:22.787Z",
-      "publishedAt": "2026-12-24T04:26:22.787Z",
-      "status": "published",
-      "sourceDigest": "0fa1798243cdaa7fa820ef32e4491def00c0cf162ce196507cf227057b542fd8",
-      "trashedAt": null,
-      "path": "blog/entries/81e51105-4efa-4cfe-a8c7-91c5e9bfd108.json",
-      "sha": "aebf02c6e51b62b7967a12fb375f138c06e0d7b8"
-    },
-    {
       "id": "6c4f6b45-1d17-4fc2-81bf-f158148569c7",
       "kind": "posts",
       "slug": "ai-대수면-이론",
@@ -3636,6 +3618,24 @@
       "trashedAt": null,
       "path": "blog/entries/6c4f6b45-1d17-4fc2-81bf-f158148569c7.json",
       "sha": "64f9558fdd5542d568d910ade63fb6c715cbf6b2"
+    },
+    {
+      "id": "81e51105-4efa-4cfe-a8c7-91c5e9bfd108",
+      "kind": "notes",
+      "slug": "다이어리",
+      "title": "다이어리",
+      "description": "",
+      "category": "",
+      "series": "",
+      "tags": [],
+      "date": "2026-12-24",
+      "updatedAt": "2026-12-24T06:12:45.253Z",
+      "publishedAt": "2026-12-24T04:26:22.787Z",
+      "status": "published",
+      "sourceDigest": "5bcafc6a9c59e33ba985e1769ac69713519ce4d31c03b57fc424bbbf5c0e7b09",
+      "trashedAt": null,
+      "path": "blog/entries/81e51105-4efa-4cfe-a8c7-91c5e9bfd108.json",
+      "sha": "e30763757fcc60fbaebe88c5b8e3c6f6e65c06d3"
     }
   ],
   "taxonomy": {
