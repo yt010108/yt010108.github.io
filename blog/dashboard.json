@@ -17,6 +17,11 @@
       "id": "7e1d5402-fe8f-40c6-8a7f-93a507f055e5",
       "text": "보안 뉴스 공부",
       "done": true
+    },
+    {
+      "id": "d1536288-01d6-4107-bc1d-ceba96d00b91",
+      "text": "다이어리 만들기",
+      "done": false
     }
   ],
   "shortcuts": [
@@ -92,5 +97,5 @@
       "url": "https://github.com/yt010108/artex-ko"
     }
   ],
-  "updatedAt": "2026-12-24T04:44:35.325Z"
+  "updatedAt": "2026-12-24T04:44:38.344Z"
 }
