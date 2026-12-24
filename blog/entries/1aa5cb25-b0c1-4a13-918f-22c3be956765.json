@@ -13,8 +13,8 @@
   "status": "published",
   "trashedAt": null,
   "publishedAt": "2026-12-08T06:29:47.798Z",
-  "updatedAt": "2026-12-08T06:29:47.798Z",
-  "sourceDigest": "019126b85edf0a5c30f869ce1210fb758638173ef86a725457be269813f238d3",
+  "updatedAt": "2026-12-24T02:43:35.587Z",
+  "sourceDigest": "902929ed1a303f74e4e93f5bbd41aa97b0b093b26d9a5dee82fa95b2c964d03d",
   "assets": [],
   "doc": {
     "type": "doc",
@@ -25,6 +25,15 @@
           {
             "type": "text",
             "text": "CPPG 관련해서 책 보다 관련 법령을 파악하는 게 더 좋을듯 책은 법을 아냐 느낌이고 문제는 법을 활용하는 문제가 나옴"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "취득후기 쓰기"
           }
         ]
       }

@@ -3512,24 +3512,6 @@
       "sha": "92f6e92adefe72948ad3d2f82634ace12a21b5e0"
     },
     {
-      "id": "1aa5cb25-b0c1-4a13-918f-22c3be956765",
-      "kind": "notes",
-      "slug": "cppg-관련",
-      "title": "CPPG 관련",
-      "description": "",
-      "category": "",
-      "series": "",
-      "tags": [],
-      "date": "2026-12-08",
-      "updatedAt": "2026-12-08T06:29:47.798Z",
-      "publishedAt": "2026-12-08T06:29:47.798Z",
-      "status": "published",
-      "sourceDigest": "019126b85edf0a5c30f869ce1210fb758638173ef86a725457be269813f238d3",
-      "trashedAt": null,
-      "path": "blog/entries/1aa5cb25-b0c1-4a13-918f-22c3be956765.json",
-      "sha": "e6120e240fcf4cfc098dfa9f10769910f60e149d"
-    },
-    {
       "id": "46eb0fca-38d9-4c04-8535-92a1ead8417e",
       "kind": "notes",
       "slug": "테라폼 엔서블",
@@ -3600,6 +3582,24 @@
       "trashedAt": "2026-12-24T02:43:14.601Z",
       "path": "blog/entries/bc2834cf-8ca2-45c3-b0bd-491f5d658471.json",
       "sha": "c982c3c35e98e92c8aba857a9dd23c10a49d2aa7"
+    },
+    {
+      "id": "1aa5cb25-b0c1-4a13-918f-22c3be956765",
+      "kind": "notes",
+      "slug": "cppg-관련",
+      "title": "CPPG 관련",
+      "description": "",
+      "category": "",
+      "series": "",
+      "tags": [],
+      "date": "2026-12-08",
+      "updatedAt": "2026-12-24T02:43:35.587Z",
+      "publishedAt": "2026-12-08T06:29:47.798Z",
+      "status": "published",
+      "sourceDigest": "902929ed1a303f74e4e93f5bbd41aa97b0b093b26d9a5dee82fa95b2c964d03d",
+      "trashedAt": null,
+      "path": "blog/entries/1aa5cb25-b0c1-4a13-918f-22c3be956765.json",
+      "sha": "2c820248089a80905ba05ec3004205febf553818"
     }
   ],
   "taxonomy": {
