@@ -3600,6 +3600,24 @@
       "trashedAt": null,
       "path": "blog/entries/1aa5cb25-b0c1-4a13-918f-22c3be956765.json",
       "sha": "2c820248089a80905ba05ec3004205febf553818"
+    },
+    {
+      "id": "81e51105-4efa-4cfe-a8c7-91c5e9bfd108",
+      "kind": "notes",
+      "slug": "다이어리",
+      "title": "다이어리",
+      "description": "",
+      "category": "",
+      "series": "",
+      "tags": [],
+      "date": "2026-12-24",
+      "updatedAt": "2026-12-24T04:26:22.787Z",
+      "publishedAt": "2026-12-24T04:26:22.787Z",
+      "status": "published",
+      "sourceDigest": "0fa1798243cdaa7fa820ef32e4491def00c0cf162ce196507cf227057b542fd8",
+      "trashedAt": null,
+      "path": "blog/entries/81e51105-4efa-4cfe-a8c7-91c5e9bfd108.json",
+      "sha": "aebf02c6e51b62b7967a12fb375f138c06e0d7b8"
     }
   ],
   "taxonomy": {
