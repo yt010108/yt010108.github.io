@@ -1,0 +1,414 @@
+{
+  "format": "yt010108-published-post",
+  "version": 1,
+  "id": "5a1027a1-456a-4e5c-bc2c-0a9b00e8bf24",
+  "title": "CPPG 취득 후기",
+  "kind": "posts",
+  "slug": "cppg-취득-후기",
+  "description": "",
+  "category": "Certificate",
+  "date": "2026-12-28",
+  "tags": [],
+  "series": "",
+  "status": "published",
+  "trashedAt": null,
+  "publishedAt": "2026-12-28T11:13:14.270Z",
+  "updatedAt": "2026-12-28T11:13:14.270Z",
+  "sourceDigest": "3f0bd5dfca5631383c1ebd7509e3679a04a37c27d3323d2fb530df3d1881422f",
+  "assets": [
+    {
+      "id": "d1cee156-bc52-4f3e-91c3-b41a9f8e9367",
+      "name": "image.png",
+      "type": "image/png",
+      "path": "/assets/uploads/5a1027a1-456a-4e5c-bc2c-0a9b00e8bf24/d1cee156-bc52-4f3e-91c3-b41a9f8e9367.png",
+      "sha": "98c44ee8692ec4ff9b1e6a0b12223c1616d71e97"
+    },
+    {
+      "id": "4b16d24e-204e-43ae-bbcc-7106ddb5851a",
+      "name": "image.png",
+      "type": "image/png",
+      "path": "/assets/uploads/5a1027a1-456a-4e5c-bc2c-0a9b00e8bf24/4b16d24e-204e-43ae-bbcc-7106ddb5851a.png",
+      "sha": "0f2903803f7ab7a16d177205874258f4f172c973"
+    },
+    {
+      "id": "b1ac8267-39af-4f1c-870d-9c9ed26eab4b",
+      "name": "image.png",
+      "type": "image/png",
+      "path": "/assets/uploads/5a1027a1-456a-4e5c-bc2c-0a9b00e8bf24/b1ac8267-39af-4f1c-870d-9c9ed26eab4b.png",
+      "sha": "0fde830a821182ee7b75ad203ee8bc176ef75ee5"
+    }
+  ],
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "안녕하세요 "
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "CPPG 시험 후기 및 취득 후기입니다."
+          }
+        ]
+      },
+      {
+        "type": "image",
+        "attrs": {
+          "src": "/assets/uploads/5a1027a1-456a-4e5c-bc2c-0a9b00e8bf24/d1cee156-bc52-4f3e-91c3-b41a9f8e9367.png",
+          "alt": "GPT로 만든 이미지",
+          "title": null,
+          "width": null,
+          "height": null,
+          "assetId": "d1cee156-bc52-4f3e-91c3-b41a9f8e9367"
+        }
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "GPT로 만든 이미지입니다."
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "개요"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "이 글은 CPPG 자격증을 통해 얻으려고 했던 것들과 CPPG에서 무엇을 공부했고 어떤 도움이 되었는 지에 대해서 생각을 정리용 글입니다. 또한 이 글을 통해 CPPG에 도전하는 분들이 도움 받았으면 좋겠습니다.   "
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "CPPG에 도전한 이유는 개인정보보호에 대한 직무 이해와 컨설팅 프로젝트를 진행하면서 개보법, 신보법 등 법에 대해 공부하면서 흥미를 느꼈고 프로젝트 진행에 더 깊은 이해를 위해 도전했습니다. 또한 PIA나 ISMS-P 획득시에 개인정보보호 1년 경력에 대한 매리트도 있기 때문입니다. "
+          }
+        ]
+      },
+      {
+        "type": "horizontalRule"
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "CPPG 시험"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "개인정보관리사는 "
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "link",
+                "attrs": {
+                  "href": "https://ko.wikipedia.org/wiki/%ED%95%9C%EA%B5%ADCPO%ED%8F%AC%EB%9F%BC?action=edit&redlink=1",
+                  "target": "_blank",
+                  "rel": "mw:WikiLink",
+                  "class": "new",
+                  "title": "한국CPO포럼 (문서가 존재하지 않음)"
+                }
+              }
+            ],
+            "text": "한국CPO포럼"
+          },
+          {
+            "type": "text",
+            "text": "에서 시행하는 시험으로, 개인정보보호 정책 및 대처 방법론에 대한 지식 및 능력을 평가하는 시험이다."
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "link",
+                "attrs": {
+                  "href": "https://ko.wikipedia.org/wiki/%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%EA%B4%80%EB%A6%AC%EC%82%AC#cite_note-1",
+                  "target": "_blank",
+                  "rel": "noopener noreferrer",
+                  "class": "mw-selflink-fragment",
+                  "title": null
+                }
+              }
+            ],
+            "text": "[1]"
+          },
+          {
+            "type": "text",
+            "text": "개인정보보호의 이해, 개인정보보호제도, 개인정보라이프사이클 관리, 개인정보의 보호조치, 개인정보 관리체계 등 총 5개 영역에 걸쳐 객관식 100문항으로 구성돼 있으며 과목평균 60% 이상의 득점을 합격기준으로 한다. 연간 3회 시험을 치고 4월 8월 12월에 보통 시험을 개설되고 있다. "
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "link",
+                "attrs": {
+                  "href": "https://ko.wikipedia.org/wiki/%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%EA%B4%80%EB%A6%AC%EC%82%AC",
+                  "target": "_blank",
+                  "rel": "noopener noreferrer",
+                  "class": null,
+                  "title": null
+                }
+              }
+            ],
+            "text": "-"
+          },
+          {
+            "type": "text",
+            "text": " wikipedia"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "앞의 위키피디아의 간단한 설명 이외에도 CPPG의 특징은 13만원의 시험 접수가 있습니다. 하지만 학생일 경우에 50%할인으로 65,000원에 시험 응시가 가능하니 학생 신분일 때 따는 것을 추천합니다. 또한 단체 접수 20%할인으로 104,000원으로 가능하니 가능하면 블로그나 카페를 통해 단체 접수를 하시고 맛있는 거 사먹는 것을 추천합니다. "
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "시험은 2시간이고 고사장은 서울이나 부산, 대전 지역에서만 응시 가능합니다. "
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "만약 개인정보보호나 관련 컨설팅을 진행하는 경우에 취득을 추천하는 시험입니다.  "
+          }
+        ]
+      },
+      {
+        "type": "horizontalRule"
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "시험 공부"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "저는 이번 공부를 띄염띄염해서 1~2주 정도 하다가 컨설팅 프로젝트 진행하면서 개보법, 개보법 시행령, 개인정보 안전성 확보조치, 표준 개인정보 보호 지침 등 다양하게 법을 다루고 개인정보보호법을 따로 프린트 해서 읽었습니다.  한 3-4주 정도 하루에 1-2시간 정도 공부하면 될듯합니다. "
+          }
+        ]
+      },
+      {
+        "type": "image",
+        "attrs": {
+          "src": "/assets/uploads/5a1027a1-456a-4e5c-bc2c-0a9b00e8bf24/4b16d24e-204e-43ae-bbcc-7106ddb5851a.png",
+          "alt": "image",
+          "title": null,
+          "width": null,
+          "height": null,
+          "assetId": "4b16d24e-204e-43ae-bbcc-7106ddb5851a"
+        }
+      },
+      {
+        "type": "paragraph"
+      },
+      {
+        "type": "horizontalRule"
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "시험"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "시험은 서울에 서초고등학교에서 진행했으며 대기시간 30분 시험시간 2시간, 1시간 이후부터 퇴실 가능합니다. "
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "저는 위에 cppg 개인정보 이기적 책을 통해 공부했었고 책이랑 너무 달라서 당황하긴 했습니다.  책에서는 오히려 개인정보보호법과 관련 개념을 아냐에 관해서 물어보지만  요즘 cppg는 활용 관련 문제가 많아서 개념 위주의 CPPG 책도 물론 도움이 되었지만 개인정보보 안전성 확보조치나 컨설팅에서 얻은 지식이나 GPT랑 공부한 시간이 조금 더 도움이 된 거 같습니다. "
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "법령 정보 센터와 AI를 적극적으로 활용해서 공부하는 것을 추천합니다 "
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "최종 점수는79점이지만 개인적으로 불만족스러운 시험이였습니다. 확실하게 찍은 답이 많이 없었어요 그래서 더 활용 관련해서 공부하시면 도움이 될 듯합니다. "
+          },
+          {
+            "type": "hardBreak"
+          }
+        ]
+      },
+      {
+        "type": "image",
+        "attrs": {
+          "src": "/assets/uploads/5a1027a1-456a-4e5c-bc2c-0a9b00e8bf24/b1ac8267-39af-4f1c-870d-9c9ed26eab4b.png",
+          "alt": "image",
+          "title": null,
+          "width": null,
+          "height": null,
+          "assetId": "b1ac8267-39af-4f1c-870d-9c9ed26eab4b"
+        }
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "hardBreak"
+          },
+          {
+            "type": "text",
+            "text": "후기"
+          }
+        ]
+      },
+      {
+        "type": "bulletList",
+        "content": [
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "CPPG 취득함"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "책보다는 활용 위주로 공부를 추천합니다"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "법령 정보 센터가 너무 유익했습니다. "
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "조금이라도 도움이 되었으면 좋겠네요"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "읽어주셔서 감사합니다."
+          }
+        ]
+      }
+    ]
+  }
+}

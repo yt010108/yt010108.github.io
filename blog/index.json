@@ -3636,6 +3636,24 @@
       "trashedAt": null,
       "path": "blog/entries/81e51105-4efa-4cfe-a8c7-91c5e9bfd108.json",
       "sha": "1ea2a9e64bd4b95cc5a2dea41c24a5c6678b5f93"
+    },
+    {
+      "id": "5a1027a1-456a-4e5c-bc2c-0a9b00e8bf24",
+      "kind": "posts",
+      "slug": "cppg-취득-후기",
+      "title": "CPPG 취득 후기",
+      "description": "",
+      "category": "Certificate",
+      "series": "",
+      "tags": [],
+      "date": "2026-12-28",
+      "updatedAt": "2026-12-28T11:13:14.270Z",
+      "publishedAt": "2026-12-28T11:13:14.270Z",
+      "status": "published",
+      "sourceDigest": "3f0bd5dfca5631383c1ebd7509e3679a04a37c27d3323d2fb530df3d1881422f",
+      "trashedAt": null,
+      "path": "blog/entries/5a1027a1-456a-4e5c-bc2c-0a9b00e8bf24.json",
+      "sha": "c44d3f3b257a92d079099e85accbd0cf7817a48e"
     }
   ],
   "taxonomy": {
