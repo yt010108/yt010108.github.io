@@ -11,7 +11,7 @@
     {
       "id": "c817a77b-1412-46c8-9f57-8517f5e3731d",
       "text": "법 공부하기",
-      "done": true
+      "done": false
     },
     {
       "id": "7e1d5402-fe8f-40c6-8a7f-93a507f055e5",
@@ -97,5 +97,5 @@
       "url": "https://github.com/yt010108/artex-ko"
     }
   ],
-  "updatedAt": "2026-12-28T08:09:49.217Z"
+  "updatedAt": "2026-12-30T02:21:18.960Z"
 }
