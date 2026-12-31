@@ -3654,6 +3654,24 @@
       "trashedAt": null,
       "path": "blog/entries/36bd994f-a09f-41b5-9de4-40a767f5c472.json",
       "sha": "bb3df42cdffdcc17ec640e201f25195b31eca6fe"
+    },
+    {
+      "id": "e1b956d6-71b5-4033-99bc-b308511e792d",
+      "kind": "posts",
+      "slug": "2026-연말-결산",
+      "title": "2026 연말 결산",
+      "description": "",
+      "category": "",
+      "series": "",
+      "tags": [],
+      "date": "2026-12-31",
+      "updatedAt": "2026-12-31T10:29:08.166Z",
+      "publishedAt": "2026-12-31T10:29:08.166Z",
+      "status": "published",
+      "sourceDigest": "a1fb5fd88320e7761c05c2e67a4a7e09ea83075bff662d22fd13c0de90a739f2",
+      "trashedAt": null,
+      "path": "blog/entries/e1b956d6-71b5-4033-99bc-b308511e792d.json",
+      "sha": "904893a976adc33ca5a830b8d8aff21017741b59"
     }
   ],
   "taxonomy": {
