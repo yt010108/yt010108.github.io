@@ -13,8 +13,8 @@
   "status": "published",
   "trashedAt": null,
   "publishedAt": "2026-10-26T01:31:30.616Z",
-  "updatedAt": "2026-11-17T02:50:02.080Z",
-  "sourceDigest": "e192d1464ebe186282d7f27ed9c296ae9d6f067e76cb229017d4708f8d6cc929",
+  "updatedAt": "2026-12-31T08:23:41.179Z",
+  "sourceDigest": "869cd2e000e9cbe4318b803f3cc8f66fcdbb9c94761965fe34eaee8e85b3e273",
   "assets": [],
   "doc": {
     "type": "doc",
@@ -79,6 +79,13 @@
           {
             "type": "text",
             "text": "4. 변신 - 프란츠 카프카"
+          },
+          {
+            "type": "hardBreak"
+          },
+          {
+            "type": "text",
+            "text": "5. 드래곤라자"
           }
         ]
       }

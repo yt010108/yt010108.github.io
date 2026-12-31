@@ -2702,24 +2702,6 @@
       "sha": "e58096f4d5db4718a92b0e2245acc1e86643a274"
     },
     {
-      "id": "36bd994f-a09f-41b5-9de4-40a767f5c472",
-      "kind": "notes",
-      "slug": "책-관련",
-      "title": "책 관련",
-      "description": "",
-      "category": "",
-      "series": "",
-      "tags": [],
-      "date": "2026-10-26",
-      "updatedAt": "2026-11-17T02:50:02.080Z",
-      "publishedAt": "2026-10-26T01:31:30.616Z",
-      "status": "published",
-      "sourceDigest": "e192d1464ebe186282d7f27ed9c296ae9d6f067e76cb229017d4708f8d6cc929",
-      "trashedAt": null,
-      "path": "blog/entries/36bd994f-a09f-41b5-9de4-40a767f5c472.json",
-      "sha": "cb8bf796aa24d63e90b5c68758d77afcc61dae05"
-    },
-    {
       "id": "9219bbc2-629f-43d1-aec5-2df571afbf45",
       "kind": "posts",
       "slug": "asp-웹쉘",
@@ -3654,6 +3636,24 @@
       "trashedAt": null,
       "path": "blog/entries/5a1027a1-456a-4e5c-bc2c-0a9b00e8bf24.json",
       "sha": "c44d3f3b257a92d079099e85accbd0cf7817a48e"
+    },
+    {
+      "id": "36bd994f-a09f-41b5-9de4-40a767f5c472",
+      "kind": "notes",
+      "slug": "책-관련",
+      "title": "책 관련",
+      "description": "",
+      "category": "",
+      "series": "",
+      "tags": [],
+      "date": "2026-10-26",
+      "updatedAt": "2026-12-31T08:23:41.179Z",
+      "publishedAt": "2026-10-26T01:31:30.616Z",
+      "status": "published",
+      "sourceDigest": "869cd2e000e9cbe4318b803f3cc8f66fcdbb9c94761965fe34eaee8e85b3e273",
+      "trashedAt": null,
+      "path": "blog/entries/36bd994f-a09f-41b5-9de4-40a767f5c472.json",
+      "sha": "bb3df42cdffdcc17ec640e201f25195b31eca6fe"
     }
   ],
   "taxonomy": {
