@@ -3665,13 +3665,13 @@
       "series": "",
       "tags": [],
       "date": "2026-12-31",
-      "updatedAt": "2026-12-31T10:29:08.166Z",
+      "updatedAt": "2027-01-01T12:44:11.248Z",
       "publishedAt": "2026-12-31T10:29:08.166Z",
       "status": "published",
-      "sourceDigest": "a1fb5fd88320e7761c05c2e67a4a7e09ea83075bff662d22fd13c0de90a739f2",
+      "sourceDigest": "8a8a7ea0d25bb32b7888b025b6205a24006dd6d80c4f285e940650603f8a9a36",
       "trashedAt": null,
       "path": "blog/entries/e1b956d6-71b5-4033-99bc-b308511e792d.json",
-      "sha": "904893a976adc33ca5a830b8d8aff21017741b59"
+      "sha": "84d82ab1f4035f980a0fe5e31e16aeda57f95366"
     }
   ],
   "taxonomy": {

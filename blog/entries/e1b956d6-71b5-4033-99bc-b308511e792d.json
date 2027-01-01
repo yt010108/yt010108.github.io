@@ -13,8 +13,8 @@
   "status": "published",
   "trashedAt": null,
   "publishedAt": "2026-12-31T10:29:08.166Z",
-  "updatedAt": "2026-12-31T10:29:08.166Z",
-  "sourceDigest": "a1fb5fd88320e7761c05c2e67a4a7e09ea83075bff662d22fd13c0de90a739f2",
+  "updatedAt": "2027-01-01T12:44:11.248Z",
+  "sourceDigest": "8a8a7ea0d25bb32b7888b025b6205a24006dd6d80c4f285e940650603f8a9a36",
   "assets": [],
   "doc": {
     "type": "doc",
@@ -33,7 +33,34 @@
         "content": [
           {
             "type": "text",
-            "text": "학교 마무리, 블로그 및 보안 공부 "
+            "text": "AI대회 - 나가서 배운게 되게 좋았던 경"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "학교 마무리, 블로그 및 보안 공부 -> 보안 공부 제대로 시작+ 주통기등 보안 프로젝트 시작, 그리고 CTF스터디, Reversing Study등 여러 보안 스터디를 진행했다. "
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "제대로된 시작 느낌"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "ghidra, AI, 주통기, dvwa, beeapp, webgoat를 공부하고 ctf를 시작했었던 시기-> 여러모로 많이 배우고 성장한 시기라고 생각함 특히 ghidra에서 더 깊이 사고 하는 것을 배운 느낌"
           }
         ]
       },
@@ -114,6 +141,15 @@
         "content": [
           {
             "type": "text",
+            "text": "키사 면접에서는 준비를 많이 못한게 티날 정도로 너무 아쉬웠던 면접"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
             "text": "6월  "
           }
         ]
@@ -123,7 +159,7 @@
         "content": [
           {
             "type": "text",
-            "text": "키사 탈락, 제주도 여행, 루키즈 신청"
+            "text": "키사 탈락, 제주도 여행, 루키즈 신청, 달리기 시작"
           }
         ]
       },
@@ -159,7 +195,7 @@
         "content": [
           {
             "type": "text",
-            "text": "정보기 합격, 취업 에이스 최우수상(교내 공모전) "
+            "text": "정보기 합격, 취업 에이스 최우수상(교내 공모전)-> 주훈햄이 말한 소프트 스킬을 강화하려고 함 너무 기술적으로 들어간 느낌??  "
           }
         ]
       },
@@ -177,7 +213,7 @@
         "content": [
           {
             "type": "text",
-            "text": "스터디 시작"
+            "text": "CTF 스터디 시작- 조장으로 조금 더  열심히함, 치이카와 "
           }
         ]
       },
@@ -195,7 +231,7 @@
         "content": [
           {
             "type": "text",
-            "text": "토익, 핸드폰 "
+            "text": "토익, 핸드폰, 서울 이사"
           }
         ]
       },
@@ -213,9 +249,96 @@
         "content": [
           {
             "type": "text",
+            "text": "모의해킹 강의"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "키사, 농수산 인성탈"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
             "text": "12월"
           }
         ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "CVE 획득"
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "일단 취업 준비하려고 스팩들 위주로 적고 있었지만 새로운 것도 많이 시도하고 좋은 결과를 얻은 것 같아서 좋음 물론 결과는 없지만 조금 더 발전하긴함"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "블로그, 달리기를 더 꾸준히 했으면 좋았을 듯 하지만 이정도는 괜찮음 치이카와 좋아해짐 f1이나 스포츠 좋아하는 팀이 있으면 좋을 거 같음"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "지도에 더 많이 스팟들 찍고 싶음"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "음악이나 악기를 조금 더 깊이 파보고 싶긴함"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "사람들을 잘 사귄 듯하다. 컨설팅 프로젝트 하면서 배운 게 많다. "
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "서울에 와서 맛있는 것도 먹고 재밌게 살고 있지만 서울에 대한 로망이라던가 그런게 좀 사라지긴 함"
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
       }
     ]
   }
